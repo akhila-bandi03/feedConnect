@@ -33,7 +33,7 @@ io.on('connection', (socket) => {
 });
 
 function sendRealTimeNotification(phone, notif) {
-  consgigt socketId = userSockets[phone];
+  const socketId = userSockets[phone];
   if (socketId) {
     io.to(socketId).emit('notification', notif);
   }
@@ -609,8 +609,9 @@ app.post("/api/chat/:phone1/:phone2", async (req, res) => {
 ====================== */
 
 const PORT = process.env.PORT || 3000;
-http.listen(PORT, () => {
-
-  console.log(`Server running at http://localhost:${PORT}`);
-
-});
+if (!process.env.VERCEL) {
+  http.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+module.exports = app;
