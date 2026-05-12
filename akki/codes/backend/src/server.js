@@ -1,4 +1,4 @@
-require("dotenv").config({ path: __dirname + "/.env" });
+require("dotenv").config({ path: __dirname + "/../.env" });
 const express = require("express");
 const bodyParser = require("body-parser");
 const path = require("path");
@@ -52,8 +52,8 @@ app.use(cors());
 app.use(bodyParser.urlencoded({ limit: '100mb', extended: true }));
 app.use(express.json({ limit: '100mb' }));
 
-app.use(express.static(path.join(__dirname, "../public")));
-app.use(express.static(path.join(__dirname, "../views")));
+app.use(express.static(path.join(__dirname, "../../frontend/public")));
+app.use(express.static(path.join(__dirname, "../../frontend/views")));
 
 
 /* ======================
@@ -61,7 +61,7 @@ app.use(express.static(path.join(__dirname, "../views")));
 ====================== */
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../views/FOOOD.html"));
+  res.sendFile(path.join(__dirname, "../../frontend/views/FOOOD.html"));
 });
 //test
 app.get("/test", (req, res) => {
