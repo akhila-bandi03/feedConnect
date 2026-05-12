@@ -55,6 +55,13 @@ app.use(express.json({ limit: '100mb' }));
 app.use(express.static(path.join(__dirname, "../../frontend/public")));
 app.use(express.static(path.join(__dirname, "../../frontend/views")));
 
+// Request Logger Middleware
+app.use((req, res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  next();
+});
+
+
 
 /* ======================
    HOME PAGE
@@ -68,9 +75,20 @@ app.get("/test", (req, res) => {
   res.send("working");
 });
 app.get("/donations", async (req, res) => {
-  const donations = await Donation.find();
-  res.json(donations);
+  try {
+    const donations = await Donation.find();
+    res.json(donations);
+  } catch (error) {
+    console.error("Error fetching donations:", error);
+    res.status(500).json({ message: "Error fetching donations" });
+  }
 });
+
+// Health Check
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "UP", timestamp: new Date() });
+});
+
 
 
 /* ======================
