@@ -6,8 +6,9 @@ const connectDB = async () => {
 
     console.log("MongoDB Connected");
   } catch (error) {
-    console.error(error);
-    process.exit(1);
+    console.error("MongoDB connection error:", error.message);
+    // Don't crash the process on Vercel
+    // process.exit(1);
   }
 };
 
