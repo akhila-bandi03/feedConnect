@@ -1,0 +1,16 @@
+{
+  "name": "feedconnect-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node akki/codes/backend/src/server.js",
+    "build": "echo 'Root build successful'"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1",
+    "mongoose": "^9.4.1",
+    "socket.io": "^4.8.3"
+  }
+}
