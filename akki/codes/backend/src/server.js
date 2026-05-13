@@ -85,6 +85,13 @@ app.get("/sitemap.xml", (req, res) => {
   <url><loc>https://feedconnect-foodonation.vercel.app/donormod.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>`);
 });
+
+app.get("/robots.txt", (req, res) => {
+  res.type('text/plain');
+  res.send(`User-agent: *
+Allow: /
+Sitemap: https://feedconnect-foodonation.vercel.app/sitemap.xml`);
+});
 //test
 app.get("/test", (req, res) => {
   res.send("working");
